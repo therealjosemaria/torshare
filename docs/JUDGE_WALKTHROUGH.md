@@ -41,7 +41,7 @@ against the SHA-256 in the peer's listing. Compare it with the table as well: `s
 to a file outside its shared folder, and serves neither. If a command times out on the first try, run it again.
 
 **Availability:** the demo peer runs on a Raspberry Pi on a home internet connection, as a supervised service with a health check,
-and is intended to stay online through 29 January 2027. Power or network outages can interrupt it; sections 1–7 need no outside
+and is intended to stay online through the end of judging, 30 January 2027 at 8:00 am Sydney time (29 January 2027 at 1:00 pm Pacific time). Power or network outages can interrupt it; sections 1–7 need no outside
 peer. It shares only synthetic files and, like any TorShare peer, anyone with its address can list and download them.
 
 ## 1. Install
