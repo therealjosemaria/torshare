@@ -1,0 +1,11 @@
+# Checks the judge demo peer every 30 minutes, starting 10 minutes after boot.
+[Unit]
+Description=Periodic health check for the TorShare judge demo peer
+
+[Timer]
+OnBootSec=10min
+OnUnitActiveSec=30min
+Persistent=false
+
+[Install]
+WantedBy=timers.target

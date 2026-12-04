@@ -1,0 +1,7 @@
+# Runs check_demo.sh once (started by torshare-judge-demo-check.timer).
+[Unit]
+Description=Health check for the TorShare judge demo peer
+
+[Service]
+Type=oneshot
+ExecStart=/bin/sh %h/torshare-judge-demo/app/demo/live-peer/check_demo.sh

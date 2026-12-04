@@ -1,0 +1,44 @@
+# systemd USER unit for the public TorShare judge demo peer (synthetic files only).
+# Install: copy to ~/.config/systemd/user/, then `systemctl --user daemon-reload && systemctl --user enable --now torshare-judge-demo`.
+# Needs lingering for the user (`loginctl show-user $USER -p Linger` = yes) to run without a login and after a reboot.
+# Layout under ~/torshare-judge-demo: app/ (this repository), venv/, tor/bin + tor/lib (a Tor binary and its libraries),
+# share/ (synthetic files), home/ (TORSHARE_HOME: the demo onion key, Tor state), logs/.
+# The service sees only those folders: the rest of the home directory is hidden (ProtectHome=tmpfs), the system is
+# read-only, and TorShare's HTTP server listens on 127.0.0.1 only; it is reachable solely as a Tor onion service.
+[Unit]
+Description=TorShare judge demo peer (synthetic files only)
+Wants=network-online.target
+After=network-online.target
+StartLimitIntervalSec=900
+StartLimitBurst=20
+
+[Service]
+Type=simple
+WorkingDirectory=%h/torshare-judge-demo/app
+Environment=TORSHARE_HOME=%h/torshare-judge-demo/home
+Environment=PATH=%h/torshare-judge-demo/tor/bin:/usr/bin:/bin
+Environment=LD_LIBRARY_PATH=%h/torshare-judge-demo/tor/lib
+Environment=PYTHONUNBUFFERED=1
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=%h/torshare-judge-demo/venv/bin/python %h/torshare-judge-demo/app/demo/live-peer/hold_stdin.py -- %h/torshare-judge-demo/venv/bin/python %h/torshare-judge-demo/app/torshare.py --port 8790 --share %h/torshare-judge-demo/share
+StandardOutput=append:%h/torshare-judge-demo/logs/peer.log
+StandardError=append:%h/torshare-judge-demo/logs/peer.log
+Restart=always
+RestartSec=15
+TimeoutStopSec=45
+KillMode=control-group
+Nice=10
+CPUQuota=80%
+TasksMax=256
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=tmpfs
+BindPaths=%h/torshare-judge-demo/home
+BindReadOnlyPaths=%h/torshare-judge-demo/app %h/torshare-judge-demo/venv %h/torshare-judge-demo/tor %h/torshare-judge-demo/share
+RestrictSUIDSGID=yes
+LockPersonality=yes
+RestrictRealtime=yes
+
+[Install]
+WantedBy=default.target

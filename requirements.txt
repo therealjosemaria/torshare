@@ -3,3 +3,6 @@
 requests[socks]==2.34.2
 PySocks==1.7.1
 stem==1.8.2
+# requests allows any urllib3 from 1.26 to below 3. TorShare's parallel mode reads with urllib3's read1 (2.2+) and
+# cancels stalled requests through urllib3 internals, so the version it was tested with is pinned.
+urllib3==2.8.0
