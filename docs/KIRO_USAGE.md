@@ -36,10 +36,16 @@ One long Kiro CLI session (model: claude-opus-5.5), driven by Jose's requests:
    (`docs/benchmarks/corrections-20261204.md`).
 6. **Final reliability pass (4–5 Dec, overnight):** after a 50 MiB run showed one worker's request stalling mid-body until the
    120 s read timeout, Kiro added recovery for stalled requests (an idle worker fetches only the bytes not yet written, and
-   the stalled request is cancelled), counted and capped requests left over from earlier downloads, and added one bounded
+   the stalled request is cancelled), counted and limited requests left over from earlier downloads, and added at most one
    retry of the file list for transient Tor errors; 26 new tests (195 in total). It also made its test and benchmark runs keep
-   every file a program removed (a test-only retention layer), because earlier runs had deleted their own temporary files
-   and download folders without asking.
+   intercepted removals in a test-only retention layer, because earlier runs had deleted their own temporary files and
+   download folders without asking. Retained contents could be moved or linked elsewhere while original paths were removed.
+
+## Other assistance
+OpenAI Codex independently reviewed security and performance findings and the saved benchmark results, helped plan follow-up
+work with Jose and Kiro, and prepared the public repository and submission materials. Codex also added the README benchmark
+charts and the demo generator's overwrite guard. Kiro created the initial application and implemented the application
+features, fixes, and test suites described above. Jose directed the work and decided what to publish.
 
 ## Kiro features used
 Conversation-driven development in the Kiro CLI with its shell, file and web tools. **Specs, hooks, steering files and MCP servers

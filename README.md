@@ -40,7 +40,10 @@ Verified on macOS 26 (Apple silicon) and on a Raspberry Pi 5 with Debian 13 / Ra
   fail instead of connecting directly, and proxy environment variables are ignored.
 
 ## Install
-You need Python 3 (tested with 3.12 on macOS and 3.13 on Raspberry Pi OS) and Tor.
+You need Python 3.10 or newer and Tor. The pinned dependencies require Python 3.10+; the project was tested
+with Python 3.12 on macOS and 3.13 on Raspberry Pi OS. Check the version with `python3 --version`. If that
+command selects an older Python, install a compatible version and use its executable (for example,
+`python3.12 -m venv .venv`) in the environment-creation step below.
 
 macOS:
 ```

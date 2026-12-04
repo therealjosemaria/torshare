@@ -25,9 +25,14 @@ Debian / Ubuntu / Raspberry Pi OS:
 sudo apt install tor python3-venv
 ```
 
-Then, on either platform, set up the Python environment and run the tests:
+Then, on either platform, check that `python3` is version 3.10 or newer. The project was tested with 3.12 on
+macOS and 3.13 on Raspberry Pi OS. If `python3` is older, install a compatible version and use its executable
+in the environment-creation command below, for example `python3.12 -m venv .venv`.
+
+Check the version, set up the Python environment and run the tests:
 
 ```sh
+python3 --version
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
 .venv/bin/python -m unittest discover -s tests

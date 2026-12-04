@@ -1,4 +1,4 @@
-# TorShare — Kiroween submission draft (updated 2026-12-04)
+# TorShare — Kiroween submission draft (updated 2026-12-05)
 
 **Status:** draft, not submitted.
 Deadline: 4 December 2026, 2:00 pm PT (5 December, 9:00 am Sydney). Rules: [Kiroween 2026](https://kiroween.devpost.com/rules).
@@ -10,8 +10,9 @@ Deadline: 4 December 2026, 2:00 pm PT (5 December, 9:00 am Sydney). Rules: [Kiro
 - The rules ask for new projects built during the submission period (30 Oct – 4 Dec 2026) using Kiro. TorShare's first version was
   written by Kiro CLI on 2 Dec 2026 (7:19–7:25 pm Sydney) at Jose's request, in a session called "Build a LimeWire File Sharing App";
   the earliest project backup matches that Kiro-written file and its two logged edits byte for byte.
-- All later work (security fixes, transfer features, tests, benchmarks, documentation) was done in a second Kiro CLI session,
-  2–5 Dec 2026. Details: `docs/KIRO_USAGE.md`.
+- Kiro performed the application fixes, transfer features, tests and benchmarking in a second CLI session, 2–5 Dec 2026.
+  OpenAI Codex also independently reviewed results, helped plan follow-up work and prepared repository materials. Details:
+  `docs/KIRO_USAGE.md`.
 
 ## Short description
 TorShare is a small terminal app for sharing your own files with people you already know, peer to peer over Tor onion services. Add
@@ -88,9 +89,12 @@ implemented keep-alive, byte ranges and the experimental parallel downloader in 
 Kiro specs, hooks, steering and MCP were not used during development; a steering file recording the working rules was added on 4 Dec and
 is labelled as such.
 
+OpenAI Codex provided additional assistance reviewing benchmark evidence and preparing the repository, including its benchmark
+charts and demo generator overwrite guard. Jose directed both tools and made the project decisions.
+
 ## Submission checklist
 - [ ] Jose: confirm eligibility against the rules (facts above: first version written by Kiro on 2 Dec 2026).
 - [x] MIT license selected and included as `LICENSE`.
-- [ ] Review and publish the candidate to a public GitHub repository, including the dated `.kiro/steering` file.
+- [x] Publish the repository with the dated `.kiro/steering` file: https://github.com/therealjosemaria/torshare.
 - [ ] Jose: record and upload the video (`docs/VIDEO_OUTLINE.md`, under 3 minutes, synthetic files only).
 - [ ] Jose: complete the Devpost form with this text, the repository URL and the video URL.
