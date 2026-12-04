@@ -33,6 +33,9 @@ class HoldStdin(unittest.TestCase):
         self.assertEqual(p.returncode, 0)
         self.assertIn("got quit", out)
         self.assertNotIn("EOF", out)
+        lines = [x for x in err.splitlines() if x.startswith("[runner ")]
+        self.assertEqual(len(lines), 3, err)  # started, signal, exited: each on its own line with a timestamp
+        self.assertRegex(lines[1], r"^\[runner \d{4}-\d\d-\d\dT\d\d:\d\d:\d\d[+-]\d{4}\] signal 15: asking TorShare to quit$")
 
     def test_child_exit_on_its_own_is_reported_as_failure_for_a_restart(self):
         p = start("import sys; sys.exit(0)")

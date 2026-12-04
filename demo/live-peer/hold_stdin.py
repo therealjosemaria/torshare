@@ -14,6 +14,12 @@ import sys
 import time
 
 
+def log(msg):
+    """One timestamped line on stderr, starting on a new line (TorShare's prompt leaves the last line open)."""
+    sys.stderr.write(f"\n[runner {time.strftime('%Y-%m-%dT%H:%M:%S%z')}] {msg}\n")
+    sys.stderr.flush()
+
+
 def main(argv):
     if "--" not in argv:
         print(__doc__, file=sys.stderr)
@@ -24,14 +30,14 @@ def main(argv):
         print("no command given", file=sys.stderr)
         return 2
     child = subprocess.Popen(cmd, stdin=subprocess.PIPE)
-    print(f"[runner] started pid {child.pid}", file=sys.stderr, flush=True)
+    log(f"started pid {child.pid}")
     stop_at = [None]
 
     def stop(signum, _frame):
         if stop_at[0] is not None:
             return
         stop_at[0] = time.monotonic() + stop_timeout
-        print(f"[runner] signal {signum}: asking TorShare to quit", file=sys.stderr, flush=True)
+        log(f"signal {signum}: asking TorShare to quit")
         try:
             child.stdin.write(b"quit\n")
             child.stdin.flush()
@@ -46,7 +52,7 @@ def main(argv):
             break
         except subprocess.TimeoutExpired:
             if stop_at[0] is not None and time.monotonic() > stop_at[0]:
-                print("[runner] did not quit in time: terminating", file=sys.stderr, flush=True)
+                log("did not quit in time: terminating")
                 child.terminate()
                 try:
                     rc = child.wait(timeout=10)
@@ -54,7 +60,7 @@ def main(argv):
                     child.kill()
                     rc = child.wait()
                 break
-    print(f"[runner] child exited with status {rc}", file=sys.stderr, flush=True)
+    log(f"child exited with status {rc}")
     if stop_at[0] is not None:
         return 0
     return rc if rc else 1
