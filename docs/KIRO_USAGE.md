@@ -17,7 +17,8 @@ The earliest project backup (taken at 9:07 pm, before any later change) is byte-
 logged edits (SHA-256 `197af4f8…`). A short second session (7:12–7:28 pm) only looked at the first one and made no changes.
 
 Not created in a recorded Kiro session: `compare_torshare.py`, a small comparison script dated 8:54 pm that had flagged two
-weaknesses. Jose passed its findings to Kiro in session 2. It is not part of this repository.
+weaknesses. OpenAI Codex wrote it (see "Other assistance"). Jose passed its findings to Kiro in session 2. It is not part of
+this repository.
 
 ## Session 2: Kiro developed, tested and measured it (2 Dec 2026, 9:06 pm, to the early morning of 5 Dec 2026 Sydney time)
 One long Kiro CLI session (model: claude-opus-5.5), driven by Jose's requests:
@@ -40,11 +41,18 @@ One long Kiro CLI session (model: claude-opus-5.5), driven by Jose's requests:
    retry of the file list for transient Tor errors; 26 new tests (195 in total). It also made its test and benchmark runs keep
    intercepted removals in a test-only retention layer, because earlier runs had deleted their own temporary files and
    download folders without asking. Retained contents could be moved or linked elsewhere while original paths were removed.
+7. **Live judge demo (5 Dec):** Kiro set up the public demo peer on the Raspberry Pi (a sandboxed systemd user service with a
+   health-check timer, a fresh onion identity and synthetic files; `demo/live-peer/`), the static landing page
+   (`demo/landing/`, deployed on Vercel) and the live-demo instructions in `docs/JUDGE_WALKTHROUGH.md`, and checked them from a
+   separate computer over Tor.
 
 ## Other assistance
 OpenAI Codex independently reviewed security and performance findings and the saved benchmark results, helped plan follow-up
 work with Jose and Kiro, and prepared the public repository and submission materials. Codex also added the README benchmark
-charts and the demo generator's overwrite guard. Kiro created the initial application and implemented the application
+charts and the demo generator's overwrite guard. On 2 Dec Codex also wrote two early scripts that are not in this repository:
+`compare_torshare.py` (the local check that flagged the two weaknesses Kiro then fixed) and a first TorShare-versus-OnionShare
+script over real Tor, whose results are not among the runs in `docs/BENCHMARKS.md`. Many of the task prompts Jose gave Kiro were
+drafted with Codex, and Codex is helping produce the demo video. Kiro created the initial application and implemented the application
 features, fixes, and test suites described above. Jose directed the work and decided what to publish.
 
 ## Kiro features used

@@ -24,9 +24,9 @@ their own datasets, or a small team sharing documents. It is meant for files you
 - The whole workflow (add a peer, discover a third peer through it, search, list, download, resume) through the
   real app between a Mac and a Raspberry Pi over real Tor.
 - File protections and Tor-only networking, covered by 195 automated tests on both devices and checked over real Tor.
-- An experimental mode that asks for four Tor circuits per download. It was faster than TorShare's single stream in 29 of 32 paired
-  rounds across four runs: 5 MiB Pi to Mac (14.0 vs 17.7 s median), 50 MiB Pi to Mac twice (62.4 vs 105.3 s; 64.0 vs 171.8 s) and
-  5 MiB Mac to Pi (10.8 vs 17.2 s). Not all four circuits always connect: it routes around ones that never answer, and since the
+- An experimental mode that asks for four Tor circuits per download. It was faster than TorShare's single stream in most paired
+  rounds of each run (runs are not pooled): 10 of 12 at 5 MiB Pi to Mac (14.0 vs 17.7 s median), 5 of 5 and 4 of 4 in the two
+  50 MiB Pi-to-Mac runs (62.4 vs 105.3 s; 64.0 vs 171.8 s) and 10 of 11 at 5 MiB Mac to Pi (10.8 vs 17.2 s). Not all four circuits always connect: it routes around ones that never answer, and since the
   final pass an idle worker also takes over a stream that stops part-way, fetching only the missing bytes. That last part is
   covered by tests; no such stall happened in the final run over Tor. Details in `BENCHMARKS.md`.
 
@@ -37,8 +37,9 @@ their own datasets, or a small team sharing documents. It is meant for files you
   50 MiB runs (4 of 6 and 3 of 3 paired rounds) and inconclusive at 5 MiB in both directions (public OnionShare share). An earlier
   run found TorShare slower. The 4-circuit mode finished first more often, but on a different server and with more circuits, so
   this is not a like-for-like product comparison.
-- Reliability on bad circuits: across the last three runs TorShare failed 5 of 72 attempts (Tor could not connect the file-list
-  request, or a single stream slowed and broke), onionRush 2 of 72 and OnionShare's downloader 2 of 36. TorShare now retries the
+- Reliability on bad circuits: TorShare failed 2 of 18 attempts in the final 50 MiB run, 1 of 18 in the earlier 50 MiB run and
+  2 of 36 in the 5 MiB Mac-to-Pi run (Tor could not connect the file-list request, or a single stream slowed and broke); onionRush
+  failed 1 of 18, 0 of 18 and 1 of 36, and OnionShare's downloader 2 of 9, 0 of 9 and 0 of 18 in the same runs. TorShare now retries the
   file list once (in the one case seen it did not help). It does not switch circuits when its single stream slows down or breaks;
   running `get` again resumes.
 - A graphical interface, easier address sharing, and automatic retries after a peer has just started.

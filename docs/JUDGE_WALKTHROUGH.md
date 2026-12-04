@@ -1,7 +1,48 @@
-# Judge walkthrough (about 10 minutes, synthetic files only)
+# Judge walkthrough (synthetic files only)
 
-Two TorShare peers on one computer, talking to each other only over Tor. Works on macOS and Linux (tested on macOS 26 and
-Raspberry Pi OS / Debian 13). Requires internet access for Tor.
+Two ways to try TorShare:
+- **Live demo peer** (2–5 minutes): a TorShare peer on a Raspberry Pi that serves synthetic files, reachable only over Tor.
+  Use Tor Browser, or the TorShare app itself. Landing page: https://torshare-kiroween.vercel.app
+- **Two peers on your own computer** (about 10 minutes, sections 1–7 below): needs no outside peer. Works on macOS and Linux
+  (tested on macOS 26 and Raspberry Pi OS / Debian 13). Requires internet access for Tor.
+
+## Live demo peer
+Address: `hx3ndsmx5h6ru3msk3y72zjwr5fupmfmupj5uhvs6zbn3zlwhlgy5ayd.onion`
+
+| File | Bytes | SHA-256 |
+|---|---|---|
+| `synthetic-recording.bin` | 3,145,728 | `255e8509e4ae0f481c552a3606c5c901a76b60e36010c4fcfd8cdc58793c2bcd` |
+| `meeting-notes-synthetic.txt` | 166 | `339f2aa96ef54f1a332a0a521c44a4da5f508a208fdf356587389fcdb1bed393` |
+| `demo-readme.txt` | 274 | `8ff65be0453ed84bd302aa6b958cfcce1ece7df6591dc15e6c81f69f7581d33d` |
+
+### A. With Tor Browser (no install)
+Open `http://hx3ndsmx5h6ru3msk3y72zjwr5fupmfmupj5uhvs6zbn3zlwhlgy5ayd.onion/list` in Tor Browser: it shows the file list as JSON (names, sizes, SHA-256). Then download
+`http://hx3ndsmx5h6ru3msk3y72zjwr5fupmfmupj5uhvs6zbn3zlwhlgy5ayd.onion/file/synthetic-recording.bin` and compare its SHA-256 with the table (`shasum -a 256` on macOS,
+`sha256sum` on Linux, `certutil -hashfile synthetic-recording.bin SHA256` on Windows). The address on its own answers
+`{"error": "not found"}`; that is expected, because a TorShare peer is not a website.
+
+### B. With the TorShare app
+Follow section 1 (Install), then start your own throwaway peer:
+```
+TORSHARE_HOME=judge-client .venv/bin/python torshare.py --port 8720
+```
+It starts its own Tor and prints `Your address: <56 characters>.onion`, which can take a few minutes. Then:
+```
+torshare> add hx3ndsmx5h6ru3msk3y72zjwr5fupmfmupj5uhvs6zbn3zlwhlgy5ayd.onion
+torshare> ls hx3ndsmx5h6ru3msk3y72zjwr5fupmfmupj5uhvs6zbn3zlwhlgy5ayd.onion
+torshare> search synthetic
+torshare> get hx3ndsmx5h6ru3msk3y72zjwr5fupmfmupj5uhvs6zbn3zlwhlgy5ayd.onion synthetic-recording.bin
+torshare> get hx3ndsmx5h6ru3msk3y72zjwr5fupmfmupj5uhvs6zbn3zlwhlgy5ayd.onion link-to-outside.txt
+torshare> quit
+```
+The first `get` ends with `saved judge-client/downloads/synthetic-recording.bin (sha256 verified)`: TorShare has checked the file
+against the SHA-256 in the peer's listing. Compare it with the table as well: `shasum -a 256 judge-client/downloads/synthetic-recording.bin`
+(Linux: `sha256sum`). The second `get` answers `file not found on peer`: the demo peer also holds a hidden file and a symbolic link
+to a file outside its shared folder, and serves neither. If a command times out on the first try, run it again.
+
+**Availability:** the demo peer runs on a Raspberry Pi on a home internet connection, as a supervised service with a health check,
+and is intended to stay online through 29 January 2027. Power or network outages can interrupt it; sections 1–7 need no outside
+peer. It shares only synthetic files and, like any TorShare peer, anyone with its address can list and download them.
 
 ## 1. Install
 Clone the repository and enter the project directory:
@@ -79,7 +120,10 @@ torshare> get <Bob's address> .private-notes
 torshare> get <Bob's address> ../torshare.py
 torshare> add not-an-address
 ```
-Stop Tor's connection (quit a peer) and try a download from the other: it fails instead of connecting directly.
+Quit Bob's peer and run `get` from Alice: it fails once Tor gives up on the offline peer (from seconds to about two minutes,
+because `get` retries the file list once). That shows an offline peer. The separate guarantee that TorShare never connects directly
+when its own Tor is unavailable is checked by the automated tests (for example `test_tor_failure_does_not_fall_back_to_direct`),
+which point TorShare at a dead Tor proxy and watch for any other connection.
 
 ## 7. Stop
 `quit` in each terminal stops that peer and its Tor. The demo folder contains throwaway onion keys; keep it private.

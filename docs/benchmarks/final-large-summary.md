@@ -18,7 +18,8 @@ Timing boundaries differ by tool: TorShare's time includes its `/list` lookup, S
 has no checksum, and its Python start-up (about 0.5 s) is excluded; onionRush's time is the whole process including its HEAD
 probe and SHA-256 check. The harness re-hashed every saved file itself.
 The TorShare/onionRush comparison is on the same TorShare service, but not on the same circuits: onionRush built 5–9 new circuits
-per download, TorShare reused circuits when Tor allowed.
+per download. In warm downloads TorShare's single stream reused its circuit in 4 of 5, and its 4 workers reused all four circuits
+in 2 of 5 (the other 3 built 3 or 4 new ones).
 
 **Retention:** The test-only retention layer recorded 547 intercepted removal operations on the two devices; according to
 the run report, their contents were kept in retention stores and none was refused. Original directory entries could be moved

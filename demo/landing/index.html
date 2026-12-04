@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TorShare: live judge demo</title>
+<meta name="description" content="How to try the TorShare live demo peer over Tor, with synthetic files and published SHA-256 checksums.">
+<style>
+  body { font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #1d2b36; max-width: 52rem; margin: 2rem auto; padding: 0 1.2rem; }
+  h1 { font-size: 1.9rem; margin-bottom: .2rem; }
+  h2 { font-size: 1.25rem; margin-top: 2rem; border-bottom: 1px solid #d7e0e6; padding-bottom: .2rem; }
+  code, pre { font: 14px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; background: #f2f5f7; border-radius: 4px; }
+  code { padding: .1rem .3rem; word-break: break-all; }
+  pre { padding: .8rem 1rem; overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { border: 1px solid #d7e0e6; padding: .35rem .5rem; text-align: left; vertical-align: top; }
+  td code { background: none; padding: 0; }
+  .note { background: #fff7e6; border-left: 4px solid #e0a400; padding: .6rem .9rem; }
+  .muted { color: #55697a; font-size: 14px; }
+</style>
+</head>
+<body>
+<h1>TorShare: live judge demo</h1>
+<p class="muted">Kiroween 2026 · Resurrection category · MIT licensed · built with Kiro</p>
+
+<p>TorShare is a small terminal app for sharing your own files peer to peer over Tor onion services: add a peer's address,
+list and search its files, and download them with SHA-256 verification and resume. This page explains how to reach a live
+TorShare peer that serves synthetic test files. The peer is not a website: it is reached only over Tor.</p>
+
+<p class="note"><strong>Availability:</strong> the demo peer runs on a Raspberry Pi on a home internet connection, as a supervised
+service with a health check, and is intended to stay online through 29 January 2027. Power or network outages can interrupt
+it. If it does not answer within a few minutes, the <a href="https://github.com/therealjosemaria/torshare/blob/main/docs/JUDGE_WALKTHROUGH.md">local two-peer walkthrough</a>
+runs entirely on your own computer.</p>
+
+<h2>Demo peer address</h2>
+<p><code>hx3ndsmx5h6ru3msk3y72zjwr5fupmfmupj5uhvs6zbn3zlwhlgy5ayd.onion</code></p>
+
+<h2>1. Quick check with Tor Browser (no install)</h2>
+<p>Open these in <a href="https://www.torproject.org/download/">Tor Browser</a> (ordinary browsers cannot open <code>.onion</code> addresses):</p>
+<ul>
+  <li>File list (JSON with names, sizes and SHA-256): <a href="http://hx3ndsmx5h6ru3msk3y72zjwr5fupmfmupj5uhvs6zbn3zlwhlgy5ayd.onion/list"><code>http://hx3ndsmx5h6ru3msk3y72zjwr5fupmfmupj5uhvs6zbn3zlwhlgy5ayd.onion/list</code></a></li>
+  <li>Download the 3 MiB synthetic file: <a href="http://hx3ndsmx5h6ru3msk3y72zjwr5fupmfmupj5uhvs6zbn3zlwhlgy5ayd.onion/file/synthetic-recording.bin"><code>http://hx3ndsmx5h6ru3msk3y72zjwr5fupmfmupj5uhvs6zbn3zlwhlgy5ayd.onion/file/synthetic-recording.bin</code></a></li>
+</ul>
+<p>Then compare its SHA-256 with the table below (<code>shasum -a 256 synthetic-recording.bin</code> on macOS,
+<code>sha256sum</code> on Linux, <code>certutil -hashfile synthetic-recording.bin SHA256</code> on Windows). The address on its own
+answers <code>{"error": "not found"}</code>; that is expected.</p>
+
+<h2>2. Try the real app (about 5 minutes)</h2>
+<p>Needs Tor and Python 3.10 or newer (tested on macOS 26 and Raspberry Pi OS; not tested on Windows).</p>
+<pre>git clone https://github.com/therealjosemaria/torshare.git
+cd torshare
+brew install tor                          # macOS (Homebrew); Debian/Ubuntu: sudo apt install tor python3-venv
+python3 --version                         # must be 3.10+; otherwise use e.g. python3.12 below
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+TORSHARE_HOME=judge-client .venv/bin/python torshare.py --port 8720</pre>
+<p>Your own throwaway peer starts its own Tor and prints <code>Your address: …</code> (this can take a few minutes). Then type:</p>
+<pre>torshare&gt; add hx3ndsmx5h6ru3msk3y72zjwr5fupmfmupj5uhvs6zbn3zlwhlgy5ayd.onion
+torshare&gt; ls hx3ndsmx5h6ru3msk3y72zjwr5fupmfmupj5uhvs6zbn3zlwhlgy5ayd.onion
+torshare&gt; search synthetic
+torshare&gt; get hx3ndsmx5h6ru3msk3y72zjwr5fupmfmupj5uhvs6zbn3zlwhlgy5ayd.onion synthetic-recording.bin
+torshare&gt; get hx3ndsmx5h6ru3msk3y72zjwr5fupmfmupj5uhvs6zbn3zlwhlgy5ayd.onion link-to-outside.txt
+torshare&gt; quit</pre>
+<p>The download ends with <code>saved judge-client/downloads/synthetic-recording.bin (sha256 verified)</code>. The last
+<code>get</code> answers <code>file not found on peer</code>: the peer has a symbolic link to a file outside its shared folder and a
+hidden file, and serves neither. If a command times out on the first try, run it again.</p>
+
+<h2>Synthetic files on the demo peer</h2>
+<table>
+  <tr><th>File</th><th>Bytes</th><th>SHA-256</th></tr>
+  <tr><td><code>synthetic-recording.bin</code></td><td>3,145,728</td><td><code>255e8509e4ae0f481c552a3606c5c901a76b60e36010c4fcfd8cdc58793c2bcd</code></td></tr>
+  <tr><td><code>meeting-notes-synthetic.txt</code></td><td>166</td><td><code>339f2aa96ef54f1a332a0a521c44a4da5f508a208fdf356587389fcdb1bed393</code></td></tr>
+  <tr><td><code>demo-readme.txt</code></td><td>274</td><td><code>8ff65be0453ed84bd302aa6b958cfcce1ece7df6591dc15e6c81f69f7581d33d</code></td></tr>
+</table>
+
+<h2>What to know</h2>
+<ul>
+  <li>Anyone with a TorShare address can list that peer's file names, sizes and hashes, download them and see its peer list. There
+  is no password or Tor client authorisation yet. This demo peer shares only synthetic files made for judges.</li>
+  <li>The demo runs TorShare unchanged (<code>torshare.py</code> SHA-256 <code>1392add8a9c6edb7…</code>) in a sandboxed service that
+  sees only its own folder. TorShare listens on 127.0.0.1 only and is reachable only through Tor.</li>
+  <li>No claim of anonymity is made, and TorShare has not been independently audited.</li>
+</ul>
+
+<h2>Links</h2>
+<ul>
+  <li>Source code: <a href="https://github.com/therealjosemaria/torshare">github.com/therealjosemaria/torshare</a></li>
+  <li>Download the test build (source ZIP of the main branch): <a href="https://github.com/therealjosemaria/torshare/archive/refs/heads/main.zip">torshare-main.zip</a></li>
+  <li>Judge walkthrough (live peer and a local two-peer demo): <a href="https://github.com/therealjosemaria/torshare/blob/main/docs/JUDGE_WALKTHROUGH.md">docs/JUDGE_WALKTHROUGH.md</a></li>
+  <li>How Kiro was used, and other assistance: <a href="https://github.com/therealjosemaria/torshare/blob/main/docs/KIRO_USAGE.md">docs/KIRO_USAGE.md</a></li>
+  <li>Benchmarks and their limits: <a href="https://github.com/therealjosemaria/torshare/blob/main/docs/BENCHMARKS.md">docs/BENCHMARKS.md</a></li>
+</ul>
+<p class="muted">This page is static and collects no data. It does not run TorShare; the live peer is the onion address above.</p>
+</body>
+</html>

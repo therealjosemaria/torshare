@@ -1,6 +1,6 @@
 # TorShare: product assessment and comparison (2026-12-03)
 
-Evidence is in `~/Documents/ChatGPT/kiro/benchmark-results/`. "Verified" means observed in a test recorded there;
+Evidence is in the developer's local benchmark reports (not published; see `BENCHMARKS.md`). "Verified" means observed in a test recorded there;
 "claim" means taken from another project's documentation and not tested here.
 
 ## 1. What a user can do today (verified)
@@ -34,7 +34,7 @@ sanitized local copy is in the reproducibility package (see `BENCHMARKS.md`).
 | Built-in downloader | yes, verified against the SHA-256 the sharer lists | yes (desktop `DownloadThread`, one stream, no checksum; verified in code) | yes; hashes its own chunks to validate resume state; checks a whole-file hash only if the user supplies one | yes, swarming (claim) |
 | Multi-circuit download | experimental, 1–8 workers, stable circuits per worker | no (open proposal, issue #1295) | yes, new identity per chunk attempt | not established |
 | Resume | yes | no (verified in code: every download starts from zero in a new dated folder) | yes | yes (claim) |
-| Size / footprint | one Python file (about 900 lines), terminal | desktop app or CLI | Rust CLI | large desktop app |
+| Size / footprint | one Python file (about 900 lines on 3 Dec; about 1,200 now), terminal | desktop app or CLI | Rust CLI | large desktop app |
 
 **Not unique:** sharing over onion services (OnionShare), multi-circuit downloading (onionRush, Onion Downloader), peer search over
 a Tor-capable network (RetroShare, per its documentation). **What TorShare combines** in one small terminal program: serving, a peer list,
@@ -42,8 +42,8 @@ one-hop discovery, cross-peer file-name search, verified and resumable downloads
 tool among those checked that does all of these in one small program, but that is a statement about these four tools, not a market survey.
 
 ## 3. Head-to-head speed
-**Superseded in part (2026-12-04).** The latest and largest run is `BENCHMARKS.md` / `fair-20261204T014350Z` (6 fresh setups, after
-the worker-recovery fix). It did not repeat "single stream slower than OnionShare in 7 of 7 rounds" (5 of 12 faster, pooled ratio 1.06).
+**Superseded in part (2026-12-04).** Later runs are listed in `BENCHMARKS.md`; the newest is `final-large-20261204T110628Z`. The
+5 MiB run `fair-20261204T014350Z` (6 fresh setups, after the worker-recovery fix) It did not repeat "single stream slower than OnionShare in 7 of 7 rounds" (5 of 12 faster, pooled ratio 1.06).
 The original findings below are kept for the run they came from (`benchmarks/compare-summary.md`, before the fix).
 Mac and Raspberry Pi, real Tor, same 5 MiB file, warm downloads, 4 samples per cell, one run:
 - TorShare single stream vs OnionShare's own downloader (public share): **TorShare slower in 7 of 7 paired rounds.**
@@ -63,7 +63,7 @@ Fixed in this round (with tests):
 
 Still open:
 - No access control (largest gap; see section 5).
-- First contact after a peer starts often times out once (seen in several runs); the message now says to retry, but the app does not retry `/list` by itself.
+- First contact after a peer starts often times out once (seen in several runs); the message now says to retry. (Since 5 Dec, `get` retries the file list once after a transient Tor error; in the one real case it did not help.)
 - The address is long and must be copied by hand; no QR code, no short invite.
 - `search` matches names only, on peers already known; `discover` is manual and one hop.
 - No sub-folders, no progress for `search`/`discover`, no list of past downloads.

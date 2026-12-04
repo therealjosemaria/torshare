@@ -29,5 +29,5 @@ OnionShare's includes the download and saving (it has no checksum; its process s
 including its own hash check. The OnionShare server ran `--public --no-autostop-sharing`, which is not its default protected setup.
 
 Local ceilings (no Tor, `profile-local-*.json`): TorShare's server and client moved 64 MiB at 48–1,812 MiB/s on loopback and SHA-256 ran
-at 1,241–1,715 MiB/s, against 0.1–1.2 MiB/s of payload over Tor. Per 5 MiB download over Tor, TorShare's process used about 0.4 s CPU on the Mac
+at 1,241–1,715 MiB/s, against 0.04–1.8 MiB/s of payload over Tor (completed downloads in the runs above). Per 5 MiB download over Tor, TorShare's process used about 0.4 s CPU on the Mac
 (including the measuring relay) and 0.05 s on the Pi; the Tor processes used 0.5–1.0 s.

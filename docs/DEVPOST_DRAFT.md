@@ -18,6 +18,12 @@ Deadline: 4 December 2026, 2:00 pm PT (5 December, 9:00 am Sydney). Rules: [Kiro
 TorShare is a small terminal app for sharing your own files with people you already know, peer to peer over Tor onion services. Add
 one peer's address, learn other peers from it, search file names across them, and download with SHA-256 verification and resume.
 
+## Try it
+- Live demo (landing page with steps and checksums): https://torshare-kiroween.vercel.app
+- Demo peer, reachable over Tor only: `hx3ndsmx5h6ru3msk3y72zjwr5fupmfmupj5uhvs6zbn3zlwhlgy5ayd.onion` (Tor Browser: `http://hx3ndsmx5h6ru3msk3y72zjwr5fupmfmupj5uhvs6zbn3zlwhlgy5ayd.onion/list`)
+- Judge instructions: https://github.com/therealjosemaria/torshare/blob/main/docs/JUDGE_WALKTHROUGH.md
+- Source and test build: https://github.com/therealjosemaria/torshare (ZIP: https://github.com/therealjosemaria/torshare/archive/refs/heads/main.zip)
+
 ## Problem and audience
 Small groups (a community group, a research team, friends) who want to pass their own files around without accounts, cloud hosting
 or a central server. Not intended for anonymous publishing to strangers or for sensitive use without further review.
@@ -90,7 +96,8 @@ Kiro specs, hooks, steering and MCP were not used during development; a steering
 is labelled as such.
 
 OpenAI Codex provided additional assistance reviewing benchmark evidence and preparing the repository, including its benchmark
-charts and demo generator overwrite guard. Jose directed both tools and made the project decisions.
+charts and demo generator overwrite guard; it also wrote two early comparison scripts (not in the repository), drafted many of the
+task prompts given to Kiro, and is helping produce the demo video. Jose directed both tools and made the project decisions.
 
 ## Submission checklist
 - [ ] Jose: confirm eligibility against the rules (facts above: first version written by Kiro on 2 Dec 2026).

@@ -1,13 +1,13 @@
 <?xml version='1.0' encoding='utf-8'?>
 <ns0:svg xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:ns0="http://www.w3.org/2000/svg" xmlns:ns2="http://creativecommons.org/ns#" xmlns:ns4="http://www.w3.org/1999/xlink" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" width="864pt" height="446.4pt" viewBox="0 0 864 446.4" version="1.1" role="img">
- <ns0:desc>5 MiB · Mac sends, Pi downloads. Earlier run · previous code bcbf6c78 · 6 fresh setups. TorShare  |  4 workers  →  TorShare: 10.8 seconds; 11 warm downloads; 1 failures in 18 attempts; TorShare  |  1 worker  →  TorShare: 17.2 seconds; 11 warm downloads; 1 failures in 18 attempts; OnionShare downloader  →  OnionShare: 19.7 seconds; 12 warm downloads; 0 failures in 18 attempts; onionRush  |  4 chunks  →  OnionShare: 20.3 seconds; 12 warm downloads; 0 failures in 18 attempts; onionRush  |  4 chunks  →  TorShare: 22.5 seconds; 11 warm downloads; 1 failures in 18 attempts. One home network; different services and circuits.</ns0:desc><ns0:title>5 MiB · Mac sends, Pi downloads</ns0:title>
+ <ns0:desc>5 MiB · Mac sends, Pi downloads. Earlier run · earlier torshare.py SHA-256 bcbf6c78 · 6 fresh setups. TorShare  |  4 workers  →  TorShare: 10.8 seconds; 11 warm downloads; 1 failures in 18 attempts; TorShare  |  1 worker  →  TorShare: 17.2 seconds; 11 warm downloads; 1 failures in 18 attempts; OnionShare downloader  →  OnionShare: 19.7 seconds; 12 warm downloads; 0 failures in 18 attempts; onionRush  |  4 chunks  →  OnionShare: 20.3 seconds; 12 warm downloads; 0 failures in 18 attempts; onionRush  |  4 chunks  →  TorShare: 22.5 seconds; 11 warm downloads; 1 failures in 18 attempts. One home network; same-server paths share one service per setup; circuits differ by tool.</ns0:desc><ns0:title>5 MiB · Mac sends, Pi downloads</ns0:title>
  <ns0:metadata>
   <rdf:RDF>
    <ns2:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
     <dc:title>5 MiB · Mac sends, Pi downloads</dc:title>
     <dc:date>2026-12-05T02:49:02.776706</dc:date>
-    <dc:description>Earlier run · previous code bcbf6c78 · 6 fresh setups</dc:description>
+    <dc:description>Earlier run · earlier torshare.py SHA-256 bcbf6c78 · 6 fresh setups</dc:description>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <ns2:Agent>
@@ -194,13 +194,13 @@
    <ns0:text style="font-weight: 700; font-size: 19px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #10283b" x="47.52" y="26.784" transform="rotate(-0 47.52 26.784)">5 MiB · Mac sends, Pi downloads</ns0:text>
   </ns0:g>
   <ns0:g id="text_20">
-   <ns0:text style="font-size: 10.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #496175" x="47.52" y="46.872" transform="rotate(-0 47.52 46.872)">Earlier run · previous code bcbf6c78 · 6 fresh setups</ns0:text>
+   <ns0:text style="font-size: 10.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #496175" x="47.52" y="46.872" transform="rotate(-0 47.52 46.872)">Earlier run · earlier torshare.py SHA-256 bcbf6c78 · 6 fresh setups</ns0:text>
   </ns0:g>
   <ns0:g id="text_21">
    <ns0:text style="font-size: 9.4px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #344b5d" x="47.52" y="399.528" transform="rotate(-0 47.52 399.528)">n = successful warm downloads; failures count all initial and warm attempts per path.</ns0:text>
   </ns0:g>
   <ns0:g id="text_22">
-   <ns0:text style="font-size: 9.4px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #344b5d" x="47.52" y="415.5984" transform="rotate(-0 47.52 415.5984)">One home network; rounds within a setup share conditions. Different services and circuits.</ns0:text>
+   <ns0:text style="font-size: 9.4px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #344b5d" x="47.52" y="415.5984" transform="rotate(-0 47.52 415.5984)">One home network; rounds within a setup share conditions. Same-server paths share one service; circuits differ.</ns0:text>
   </ns0:g>
   <ns0:g id="text_23">
    <ns0:text style="font-size: 9.4px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #344b5d" x="47.52" y="431.6688" transform="rotate(-0 47.52 431.6688)">OnionShare: public, auto-stop off, headless. Different checksums/startup; see report.</ns0:text>

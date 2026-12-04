@@ -1,4 +1,4 @@
-#!/bin/zsh
+#!/bin/sh
 # Usage: ./peer.sh a   or   ./peer.sh b   (run each in its own terminal tab)
 cd "$(dirname "$0")"
 case "$1" in

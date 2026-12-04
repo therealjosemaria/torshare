@@ -1,5 +1,7 @@
 # TorShare
 
+> **Live demo:** https://torshare-kiroween.vercel.app (a TorShare peer on a Raspberry Pi serving synthetic files, reachable over Tor; steps and checksums in [`docs/JUDGE_WALKTHROUGH.md`](docs/JUDGE_WALKTHROUGH.md#live-demo-peer)).
+>
 > **Judges:** a 10-minute walkthrough with synthetic files is in [`docs/JUDGE_WALKTHROUGH.md`](docs/JUDGE_WALKTHROUGH.md). Benchmarks and their limits: [`docs/BENCHMARKS.md`](docs/BENCHMARKS.md). How Kiro was used: [`docs/KIRO_USAGE.md`](docs/KIRO_USAGE.md). License: [MIT](LICENSE). Third-party software: [`THIRD_PARTY.md`](THIRD_PARTY.md).
 
 A small peer-to-peer file-sharing app that runs entirely over Tor onion services. Each person runs one
@@ -105,8 +107,10 @@ Synthetic files, real Tor, a Raspberry Pi 5 and a Mac on one home network; detai
 
 The charts show **successful warm-download medians**, not a speed guarantee. Each bar names both the downloader
 and the server; `n` counts successful warm samples, while the failure count covers all initial and warm attempts.
-Rounds within a setup share network conditions. The tools used different circuits, and the OnionShare tests used
-public mode with automatic stopping disabled. The measured paths also differ in checksum and startup costs.
+Rounds within a setup share network conditions. In each setup the three paths to the TorShare server shared one TorShare
+service and the two paths to the OnionShare server shared one OnionShare service; the tools used different circuits, and the
+OnionShare tests used public mode with automatic stopping disabled. The measured paths also differ in checksum and startup
+costs. Labels such as `1392add8…` are SHA-256 prefixes of `torshare.py`, not git commits.
 
 ![50 MiB from Pi to Mac: five warm-download medians, with sample and failure counts](docs/charts/final-50-mib.svg)
 
@@ -115,7 +119,7 @@ not a before-and-after measurement of the current code.
 
 ![5 MiB from Mac to Pi: five warm-download medians on the earlier version, with sample and failure counts](docs/charts/reverse-5-mib.svg)
 
-**50 MiB, Pi sending, Mac downloading, this version** (`1392add8…`, run `final-large-20261204T110628Z`, 3 fresh setups,
+**50 MiB, Pi sending, Mac downloading, current code** (`torshare.py` SHA-256 `1392add8…`, run `final-large-20261204T110628Z`, 3 fresh setups,
 4–6 warm downloads per path, 40 of 45 attempts completed):
 - Warm medians: TorShare 4 workers 64.0 s, TorShare 1 worker 171.8 s, OnionShare 2.7.3's own downloader on a public share
   113.3 s, onionRush with 4 chunks 77.1 s (OnionShare server) and 139.3 s (TorShare server).
@@ -126,7 +130,7 @@ not a before-and-after measurement of the current code.
   the file list, twice), onionRush → TorShare 1 of 9, OnionShare's downloader 2 of 9, onionRush → OnionShare 0 of 9.
 - The new recovery for stalled transfers was not triggered in this run, so it is covered by tests only.
 
-**50 MiB, Pi sending, Mac downloading, previous version** (`bcbf6c78…`, run `large-20261204T045649Z`, 3 fresh setups,
+**50 MiB, Pi sending, Mac downloading, earlier code** (`torshare.py` SHA-256 `bcbf6c78…`, run `large-20261204T045649Z`, 3 fresh setups,
 5–6 warm downloads per path):
 - TorShare 4 workers: median 62.4 s; one worker: 105.3 s (4 workers faster in all 5 paired rounds).
 - OnionShare 2.7.3's own downloader on a public share: 87.2 s. TorShare's default single stream was slower than it in 4 of 6 rounds.
@@ -135,11 +139,11 @@ not a before-and-after measurement of the current code.
 - The run's only failed attempt was TorShare with 4 workers (1 of its 9 attempts: Tor could not connect the file-list request);
   TorShare's single stream completed all 9.
 
-**5 MiB, Mac sending, Pi downloading** (`bcbf6c78…`, run `reverse-20261204T062638Z`, 6 fresh setups): TorShare 4 workers 10.8 s, one worker
+**5 MiB, Mac sending, Pi downloading** (earlier code `bcbf6c78…`, run `reverse-20261204T062638Z`, 6 fresh setups): TorShare 4 workers 10.8 s, one worker
 17.2 s, OnionShare 19.7 s, onionRush 22.5 s (TorShare server) and 20.3 s (OnionShare server). Single stream vs OnionShare:
 inconclusive (6 of 11 rounds). TorShare failed 2 of 36 attempts, onionRush 1 of 36, OnionShare 0 of 18.
 
-**5 MiB, Pi sending, Mac downloading** (`bcbf6c78…`, run `fair-20261204T014350Z`, 6 fresh setups, 12 warm downloads per path):
+**5 MiB, Pi sending, Mac downloading** (earlier code `bcbf6c78…`, run `fair-20261204T014350Z`, 6 fresh setups, 12 warm downloads per path):
 - TorShare's 4-worker mode had a median of 14.0 s against 17.7 s for one worker, faster in 10 of 12 paired
   rounds and in all 6 setups.
 - TorShare's default single stream (17.7 s) against OnionShare 2.7.3's own download code on a public share (16.7 s):
@@ -164,3 +168,10 @@ They check behaviour, not anonymity.
   its file list (other than the hash check on the file you actually download).
 - Files must sit directly in the shared folder (no sub-folders).
 - Not tested on Windows.
+- Known reliability limits (from the code, tests and benchmark runs):
+  - The default single stream does not switch circuits when its circuit is slow. In the 50 MiB runs single-stream downloads
+    took up to 380 s, and one broke after 537 s; running the same `get` again resumes.
+  - A failing file-list lookup gets one retry, started only within 90 s of the first attempt. Each attempt can wait about a
+    minute to connect and again to read, so a lookup can take several minutes before it fails.
+  - Parallel mode limits worker threads, including requests left over from earlier downloads, to 16, but always starts at
+    least one worker, so 17 are possible in rare cases.
