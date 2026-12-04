@@ -1,0 +1,12 @@
+.DS_Store
+.venv/
+__pycache__/
+*.py[cod]
+*.log
+.env
+.env.*
+demo-peers/
+.torshare/
+onion.key
+hs_ed25519_secret_key
+authorized_clients/

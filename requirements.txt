@@ -1,0 +1,5 @@
+# TorShare runtime dependencies (versions tested on macOS 26 / Python 3.12 and Raspberry Pi OS (Debian 13) / Python 3.13).
+# Tor itself is a separate program: `brew install tor` (macOS) or `sudo apt install tor` (Debian, Raspberry Pi OS).
+requests[socks]==2.34.2
+PySocks==1.7.1
+stem==1.8.2
