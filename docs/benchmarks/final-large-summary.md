@@ -20,10 +20,10 @@ probe and SHA-256 check. The harness re-hashed every saved file itself.
 The TorShare/onionRush comparison is on the same TorShare service, but not on the same circuits: onionRush built 5–9 new circuits
 per download, TorShare reused circuits when Tor allowed.
 
-**Nothing was deleted.** Every node and every program it started ran under a test-only retention layer: anything a program
-removed (TorShare's chunk manifest, onionRush's resume file, OnionShare's temporary folders, Tor's cookie and old state files) was
-kept in a retention store and logged. 547 removals were retained on the two devices, and none was refused. The harness no
-longer removes download folders: all 45 are kept.
+**Retention:** The test-only retention layer recorded 547 intercepted removal operations on the two devices; according to
+the run report, their contents were kept in retention stores and none was refused. Original directory entries could be moved
+or unlinked as part of that process, so retention does not mean the original paths were left untouched. The harness no
+longer removes download folders: all 45 are kept. Some Pi `/tmp` retention was volatile across reboot.
 
 ## Design
 3 fresh setups (new Tor state and onion keys on both devices, a new OnionShare process with its own Tor), one TorShare and one
