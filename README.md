@@ -100,6 +100,18 @@ and run it again. An interrupted `get` resumes when you run the same command aga
 Synthetic files, real Tor, a Raspberry Pi 5 and a Mac on one home network; details and every failed attempt are in
 `docs/BENCHMARKS.md`. No general speed claim is made.
 
+The charts show **successful warm-download medians**, not a speed guarantee. Each bar names both the downloader
+and the server; `n` counts successful warm samples, while the failure count covers all initial and warm attempts.
+Rounds within a setup share network conditions. The tools used different circuits, and the OnionShare tests used
+public mode with automatic stopping disabled. The measured paths also differ in checksum and startup costs.
+
+![50 MiB from Pi to Mac: five warm-download medians, with sample and failure counts](docs/charts/final-50-mib.svg)
+
+The reverse-direction chart uses an **earlier TorShare version** and 5 MiB files. It is a separate experiment,
+not a before-and-after measurement of the current code.
+
+![5 MiB from Mac to Pi: five warm-download medians on the earlier version, with sample and failure counts](docs/charts/reverse-5-mib.svg)
+
 **50 MiB, Pi sending, Mac downloading, this version** (`1392add8…`, run `final-large-20261204T110628Z`, 3 fresh setups,
 4–6 warm downloads per path, 40 of 45 attempts completed):
 - Warm medians: TorShare 4 workers 64.0 s, TorShare 1 worker 171.8 s, OnionShare 2.7.3's own downloader on a public share

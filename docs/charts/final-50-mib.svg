@@ -1,0 +1,188 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ns0:svg xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:ns0="http://www.w3.org/2000/svg" xmlns:ns2="http://creativecommons.org/ns#" xmlns:ns4="http://www.w3.org/1999/xlink" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" width="864pt" height="446.4pt" viewBox="0 0 864 446.4" version="1.1" role="img">
+ <ns0:desc>50 MiB · Pi sends, Mac downloads. Final run · current code 1392add8 · 3 fresh setups. TorShare  |  4 workers  →  TorShare: 64.0 seconds; 5 warm downloads; 1 failures in 9 attempts; onionRush  |  4 chunks  →  OnionShare: 77.1 seconds; 6 warm downloads; 0 failures in 9 attempts; OnionShare downloader  →  OnionShare: 113.3 seconds; 4 warm downloads; 2 failures in 9 attempts; onionRush  |  4 chunks  →  TorShare: 139.3 seconds; 5 warm downloads; 1 failures in 9 attempts; TorShare  |  1 worker  →  TorShare: 171.8 seconds; 5 warm downloads; 1 failures in 9 attempts. One home network; different services and circuits.</ns0:desc><ns0:title>50 MiB · Pi sends, Mac downloads</ns0:title>
+ <ns0:metadata>
+  <rdf:RDF>
+   <ns2:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
+    <dc:title>50 MiB · Pi sends, Mac downloads</dc:title>
+    <dc:date>2026-12-05T02:48:58.044268</dc:date>
+    <dc:description>Final run · current code 1392add8 · 3 fresh setups</dc:description>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <ns2:Agent>
+      <dc:title>Matplotlib v3.10.7, https://matplotlib.org/</dc:title>
+     </ns2:Agent>
+    </dc:creator>
+   </ns2:Work>
+  </rdf:RDF>
+ </ns0:metadata>
+ <ns0:defs>
+  <ns0:style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</ns0:style>
+ </ns0:defs>
+ <ns0:g id="figure_1">
+  <ns0:g id="patch_1">
+   <ns0:path d="M 0 446.4  L 864 446.4  L 864 0  L 0 0  z " style="fill: #ffffff" />
+  </ns0:g>
+  <ns0:g id="axes_1">
+   <ns0:g id="patch_2">
+    <ns0:path d="M 354.24 343.728  L 794.88 343.728  L 794.88 93.744  L 354.24 93.744  z " style="fill: #ffffff" />
+   </ns0:g>
+   <ns0:g id="matplotlib.axis_1">
+    <ns0:g id="xtick_1">
+     <ns0:g id="line2d_1">
+      <ns0:path d="M 354.24 343.728  L 354.24 93.744  " clip-path="url(#paacca47b19)" style="fill: none; stroke: #dce6eb; stroke-width: 0.8; stroke-linecap: square" />
+     </ns0:g>
+     <ns0:g id="line2d_2">
+      <ns0:defs>
+       <ns0:path id="mca099f7581" d="M 0 0  L 0 3.5  " style="stroke: #60788a; stroke-width: 0.8" />
+      </ns0:defs>
+      <ns0:g>
+       <ns0:use ns4:href="#mca099f7581" x="354.24" y="343.728" style="fill: #60788a; stroke: #60788a; stroke-width: 0.8" />
+      </ns0:g>
+     </ns0:g>
+     <ns0:g id="text_1">
+      <ns0:text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #60788a" x="354.24" y="357.566594" transform="rotate(-0 354.24 357.566594)">0</ns0:text>
+     </ns0:g>
+    </ns0:g>
+    <ns0:g id="xtick_2">
+     <ns0:g id="line2d_3">
+      <ns0:path d="M 448.535693 343.728  L 448.535693 93.744  " clip-path="url(#paacca47b19)" style="fill: none; stroke: #dce6eb; stroke-width: 0.8; stroke-linecap: square" />
+     </ns0:g>
+     <ns0:g id="line2d_4">
+      <ns0:g>
+       <ns0:use ns4:href="#mca099f7581" x="448.535693" y="343.728" style="fill: #60788a; stroke: #60788a; stroke-width: 0.8" />
+      </ns0:g>
+     </ns0:g>
+     <ns0:g id="text_2">
+      <ns0:text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #60788a" x="448.535693" y="357.566594" transform="rotate(-0 448.535693 357.566594)">50</ns0:text>
+     </ns0:g>
+    </ns0:g>
+    <ns0:g id="xtick_3">
+     <ns0:g id="line2d_5">
+      <ns0:path d="M 542.831385 343.728  L 542.831385 93.744  " clip-path="url(#paacca47b19)" style="fill: none; stroke: #dce6eb; stroke-width: 0.8; stroke-linecap: square" />
+     </ns0:g>
+     <ns0:g id="line2d_6">
+      <ns0:g>
+       <ns0:use ns4:href="#mca099f7581" x="542.831385" y="343.728" style="fill: #60788a; stroke: #60788a; stroke-width: 0.8" />
+      </ns0:g>
+     </ns0:g>
+     <ns0:g id="text_3">
+      <ns0:text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #60788a" x="542.831385" y="357.566594" transform="rotate(-0 542.831385 357.566594)">100</ns0:text>
+     </ns0:g>
+    </ns0:g>
+    <ns0:g id="xtick_4">
+     <ns0:g id="line2d_7">
+      <ns0:path d="M 637.127078 343.728  L 637.127078 93.744  " clip-path="url(#paacca47b19)" style="fill: none; stroke: #dce6eb; stroke-width: 0.8; stroke-linecap: square" />
+     </ns0:g>
+     <ns0:g id="line2d_8">
+      <ns0:g>
+       <ns0:use ns4:href="#mca099f7581" x="637.127078" y="343.728" style="fill: #60788a; stroke: #60788a; stroke-width: 0.8" />
+      </ns0:g>
+     </ns0:g>
+     <ns0:g id="text_4">
+      <ns0:text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #60788a" x="637.127078" y="357.566594" transform="rotate(-0 637.127078 357.566594)">150</ns0:text>
+     </ns0:g>
+    </ns0:g>
+    <ns0:g id="xtick_5">
+     <ns0:g id="line2d_9">
+      <ns0:path d="M 731.422771 343.728  L 731.422771 93.744  " clip-path="url(#paacca47b19)" style="fill: none; stroke: #dce6eb; stroke-width: 0.8; stroke-linecap: square" />
+     </ns0:g>
+     <ns0:g id="line2d_10">
+      <ns0:g>
+       <ns0:use ns4:href="#mca099f7581" x="731.422771" y="343.728" style="fill: #60788a; stroke: #60788a; stroke-width: 0.8" />
+      </ns0:g>
+     </ns0:g>
+     <ns0:g id="text_5">
+      <ns0:text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #60788a" x="731.422771" y="357.566594" transform="rotate(-0 731.422771 357.566594)">200</ns0:text>
+     </ns0:g>
+    </ns0:g>
+    <ns0:g id="text_6">
+     <ns0:text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #344b5d" x="574.56" y="376.656828" transform="rotate(-0 574.56 376.656828)">Median seconds for successful warm downloads — lower is faster</ns0:text>
+    </ns0:g>
+   </ns0:g>
+   <ns0:g id="matplotlib.axis_2">
+    <ns0:g id="ytick_1">
+     <ns0:g id="line2d_11" />
+     <ns0:g id="text_7">
+      <ns0:text style="font-size: 10.5px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #152b3e" x="342.24" y="123.508768" transform="rotate(-0 342.24 123.508768)">TorShare  |  4 workers  →  TorShare</ns0:text>
+     </ns0:g>
+    </ns0:g>
+    <ns0:g id="ytick_2">
+     <ns0:g id="line2d_12" />
+     <ns0:g id="text_8">
+      <ns0:text style="font-size: 10.5px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #152b3e" x="342.24" y="173.128458" transform="rotate(-0 342.24 173.128458)">onionRush  |  4 chunks  →  OnionShare</ns0:text>
+     </ns0:g>
+    </ns0:g>
+    <ns0:g id="ytick_3">
+     <ns0:g id="line2d_13" />
+     <ns0:g id="text_9">
+      <ns0:text style="font-size: 10.5px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #152b3e" x="342.24" y="222.72518" transform="rotate(-0 342.24 222.72518)">OnionShare downloader  →  OnionShare</ns0:text>
+     </ns0:g>
+    </ns0:g>
+    <ns0:g id="ytick_4">
+     <ns0:g id="line2d_14" />
+     <ns0:g id="text_10">
+      <ns0:text style="font-size: 10.5px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #152b3e" x="342.24" y="272.367839" transform="rotate(-0 342.24 272.367839)">onionRush  |  4 chunks  →  TorShare</ns0:text>
+     </ns0:g>
+    </ns0:g>
+    <ns0:g id="ytick_5">
+     <ns0:g id="line2d_15" />
+     <ns0:g id="text_11">
+      <ns0:text style="font-size: 10.5px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #152b3e" x="342.24" y="321.987529" transform="rotate(-0 342.24 321.987529)">TorShare  |  1 worker  →  TorShare</ns0:text>
+     </ns0:g>
+    </ns0:g>
+   </ns0:g>
+   <ns0:g id="patch_3">
+    <ns0:path d="M 354.24 105.106909  L 474.938487 105.106909  L 474.938487 133.886329  L 354.24 133.886329  z " clip-path="url(#paacca47b19)" style="fill: #087f8c" />
+   </ns0:g>
+   <ns0:g id="patch_4">
+    <ns0:path d="M 354.24 154.726599  L 499.643958 154.726599  L 499.643958 183.50602  L 354.24 183.50602  z " clip-path="url(#paacca47b19)" style="fill: #6e60b9" />
+   </ns0:g>
+   <ns0:g id="patch_5">
+    <ns0:path d="M 354.24 204.34629  L 567.91404 204.34629  L 567.91404 233.12571  L 354.24 233.12571  z " clip-path="url(#paacca47b19)" style="fill: #6e60b9" />
+   </ns0:g>
+   <ns0:g id="patch_6">
+    <ns0:path d="M 354.24 253.96598  L 616.9478 253.96598  L 616.9478 282.745401  L 354.24 282.745401  z " clip-path="url(#paacca47b19)" style="fill: #d87927" />
+   </ns0:g>
+   <ns0:g id="patch_7">
+    <ns0:path d="M 354.24 303.585671  L 678.24 303.585671  L 678.24 332.365091  L 354.24 332.365091  z " clip-path="url(#paacca47b19)" style="fill: #087f8c" />
+   </ns0:g>
+   <ns0:g id="text_12">
+    <ns0:text style="font-size: 9.2px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #152b3e" x="483.038487" y="122.035244" transform="rotate(-0 483.038487 122.035244)">64.0 s  ·  n=5  ·  1/9 failed</ns0:text>
+   </ns0:g>
+   <ns0:g id="text_13">
+    <ns0:text style="font-size: 9.2px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #152b3e" x="507.743958" y="171.654935" transform="rotate(-0 507.743958 171.654935)">77.1 s  ·  n=6  ·  0/9 failed</ns0:text>
+   </ns0:g>
+   <ns0:g id="text_14">
+    <ns0:text style="font-size: 9.2px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #152b3e" x="576.01404" y="221.274625" transform="rotate(-0 576.01404 221.274625)">113.3 s  ·  n=4  ·  2/9 failed</ns0:text>
+   </ns0:g>
+   <ns0:g id="text_15">
+    <ns0:text style="font-size: 9.2px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #152b3e" x="625.0478" y="270.894315" transform="rotate(-0 625.0478 270.894315)">139.3 s  ·  n=5  ·  1/9 failed</ns0:text>
+   </ns0:g>
+   <ns0:g id="text_16">
+    <ns0:text style="font-size: 9.2px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #152b3e" x="686.34" y="320.514006" transform="rotate(-0 686.34 320.514006)">171.8 s  ·  n=5  ·  1/9 failed</ns0:text>
+   </ns0:g>
+  </ns0:g>
+  <ns0:g id="text_17">
+   <ns0:text style="font-weight: 700; font-size: 19px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #10283b" x="47.52" y="26.784" transform="rotate(-0 47.52 26.784)">50 MiB · Pi sends, Mac downloads</ns0:text>
+  </ns0:g>
+  <ns0:g id="text_18">
+   <ns0:text style="font-size: 10.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #496175" x="47.52" y="46.872" transform="rotate(-0 47.52 46.872)">Final run · current code 1392add8 · 3 fresh setups</ns0:text>
+  </ns0:g>
+  <ns0:g id="text_19">
+   <ns0:text style="font-size: 9.4px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #344b5d" x="47.52" y="399.528" transform="rotate(-0 47.52 399.528)">n = successful warm downloads; failures count all initial and warm attempts per path.</ns0:text>
+  </ns0:g>
+  <ns0:g id="text_20">
+   <ns0:text style="font-size: 9.4px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #344b5d" x="47.52" y="415.5984" transform="rotate(-0 47.52 415.5984)">One home network; rounds within a setup share conditions. Different services and circuits.</ns0:text>
+  </ns0:g>
+  <ns0:g id="text_21">
+   <ns0:text style="font-size: 9.4px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #344b5d" x="47.52" y="431.6688" transform="rotate(-0 47.52 431.6688)">OnionShare: public, auto-stop off, headless. Different checksums/startup; see report.</ns0:text>
+  </ns0:g>
+ </ns0:g>
+ <ns0:defs>
+  <ns0:clipPath id="paacca47b19">
+   <ns0:rect x="354.24" y="93.744" width="440.64" height="249.984" />
+  </ns0:clipPath>
+ </ns0:defs>
+</ns0:svg>
