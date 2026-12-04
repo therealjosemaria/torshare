@@ -4,13 +4,36 @@ Two TorShare peers on one computer, talking to each other only over Tor. Works o
 Raspberry Pi OS / Debian 13). Requires internet access for Tor.
 
 ## 1. Install
+Clone the repository and enter the project directory:
+
+```sh
+git clone https://github.com/therealjosemaria/torshare.git
+cd torshare
 ```
-# macOS                                   # Debian / Ubuntu / Raspberry Pi OS
-brew install tor                          sudo apt install tor python3-venv
+
+Install Tor for your platform. The macOS instructions require Homebrew:
+
+macOS:
+
+```sh
+brew install tor
+```
+
+Debian / Ubuntu / Raspberry Pi OS:
+
+```sh
+sudo apt install tor python3-venv
+```
+
+Then, on either platform, set up the Python environment and run the tests:
+
+```sh
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
-.venv/bin/python -m unittest discover -s tests     # 195 tests, about 3 minutes, no network needed
+.venv/bin/python -m unittest discover -s tests
 ```
+
+The 195 automated tests use synthetic fixtures and do not require network access.
 
 ## 2. Create synthetic peers
 ```
@@ -30,12 +53,13 @@ Each starts its own Tor (which may take a minute or more) and prints `Your addre
 ## 4. Find and download a file (in Alice's terminal)
 ```
 torshare> add <Bob's address>
-torshare> ls <Bob's address>          # meeting-notes.txt and sensor-log.bin; the hidden file is not listed
+torshare> ls <Bob's address>
 torshare> search notes
 torshare> get <Bob's address> sensor-log.bin
 saved demo-peers/alice/downloads/sensor-log.bin (sha256 verified)
 ```
 The first request to a peer that has just started can time out once; run it again. Compare the hash with step 2.
+The listing includes `meeting-notes.txt` and `sensor-log.bin`; the hidden file is not listed.
 
 ## 5. Optional: the experimental parallel mode
 ```
@@ -46,9 +70,9 @@ Four Tor circuit identities are requested. Not all four always connect; unanswer
 
 ## 6. Things to try that should fail safely
 ```
-torshare> get <Bob's address> .private-notes        # refusing unsafe file name
-torshare> get <Bob's address> ../torshare.py        # refusing unsafe file name
-torshare> add not-an-address                        # invalid v3 onion address
+torshare> get <Bob's address> .private-notes
+torshare> get <Bob's address> ../torshare.py
+torshare> add not-an-address
 ```
 Stop Tor's connection (quit a peer) and try a download from the other: it fails instead of connecting directly.
 
